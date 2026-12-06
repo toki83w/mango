@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+struct wlr_idle_inhibitor_v1;
+
 pid_t get_parent_process(pid_t p);
 int32_t is_descendant_process(pid_t p, pid_t c);
 void get_layout_abbr(char *abbr, const char *full_name);
@@ -19,7 +21,7 @@ void node_at_point(double x, double y, struct wlr_surface **psurface,
  * Extra protocol handlers: xdg-decoration, session lock, drm lease,
  * image capture, idle inhibit, and seat selection (clipboard).
  */
-void check_idle_inhibitor(struct wlr_surface *exclude);
+void check_idle_inhibitor(struct wlr_idle_inhibitor_v1 *exclude);
 void handle_xdg_decoration_destroy(struct wl_listener *listener, void *data);
 void handle_new_xdg_decoration(struct wl_listener *listener, void *data);
 void handle_new_idle_inhibitor(struct wl_listener *listener, void *data);
